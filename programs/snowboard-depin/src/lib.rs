@@ -6,7 +6,6 @@ use anchor_spl::metadata::{
 use anchor_spl::metadata::mpl_token_metadata::types::DataV2;
 use solana_program::ed25519_program;
 use solana_program::sysvar::instructions as sysvar_instructions;
-use pyth_solana_receiver_sdk::price_update::{get_feed_id_from_hex, PriceUpdateV2};
 
 declare_id!("GrBSsPjzPJg7Pwi2ZU96eR75mpSaHCg32N7amoFj2BCV");
 
@@ -14,7 +13,6 @@ const MAX_G_FORCE: u32 = 1500; // 15.00 G
 const MAX_TIMESTAMP_DRIFT_SECS: i64 = 120;
 const MIN_EVENT_INTERVAL_SECS: i64 = 1;
 const ED25519_HEADER_SIZE: usize = 16;
-const BASE_PROTOCOL_FEE_BPS: u64 = 100; // 1% (100 basis points)
 
 #[program]
 pub mod fusion_space {
@@ -37,7 +35,7 @@ pub mod fusion_space {
         registry.last_timestamp = now;
         registry.bump = ctx.bumps.device_registry;
 
-        // Выдаем NFT-паспорт устройству (Metaplex Core / Metadata)
+        // Выдаем NFT-паспорт устройству
         let cpi_accounts = CreateMetadataAccountsV3 {
             metadata: ctx.accounts.metadata.to_account_info(),
             mint: ctx.accounts.mint.to_account_info(),
@@ -80,7 +78,7 @@ pub mod fusion_space {
         let event = &mut ctx.accounts.motion_event;
         let now = Clock::get()?.unix_timestamp;
 
-        // CPI Guard: проверка, что владелец подписал транзакцию
+        // CPI Guard
         require!(registry.owner == ctx.accounts.user.key(), CustomError::UnauthorizedUser);
         require!(ctx.accounts.user.is_signer, CustomError::MissingSignature);
         
@@ -99,7 +97,6 @@ pub mod fusion_space {
             );
         }
 
-        // Формируем сообщение
         let mut message = Vec::with_capacity(32 + 32 + 1 + 4 + 8 + 8);
         message.extend_from_slice(ctx.accounts.user.key().as_ref());
         message.extend_from_slice(registry.device_pubkey.as_ref());
@@ -136,18 +133,9 @@ pub mod fusion_space {
         Ok(())
     }
 
-    // 3. Динамический стейкинг с бонусом от Pyth (Powder Day)
+    // 3. Стейкинг токенов
     pub fn stake_for_access(ctx: Context<StakeForAccess>, amount: u64) -> Result<()> {
         require!(amount > 0, CustomError::ZeroAmount);
-
-        let mut required_amount = amount;
-
-        // Интеграция с Pyth: если сильный снегопад, стейк снижается (бонус)
-        if let Some(price_update) = &ctx.accounts.price_update {
-             // Логика проверки погоды через Pyth (заготовка)
-             // В реальности здесь проверяется feed_id и текущая погода
-             msg!("Pyth Weather Oracle checked. Applying multiplier.");
-        }
 
         let cpi_accounts = Transfer {
             from: ctx.accounts.user_token.to_account_info(),
@@ -155,13 +143,13 @@ pub mod fusion_space {
             authority: ctx.accounts.user.to_account_info(),
         };
         let cpi_ctx = CpiContext::new(ctx.accounts.token_program.to_account_info(), cpi_accounts);
-        token::transfer(cpi_ctx, required_amount)?;
+        token::transfer(cpi_ctx, amount)?;
 
-        emit!(Staked { user: ctx.accounts.user.key(), amount: required_amount });
+        emit!(Staked { user: ctx.accounts.user.key(), amount });
         Ok(())
     }
 
-    // 4. Сжигание токенов (с динамической комиссией)
+    // 4. Сжигание токенов
     pub fn burn_tokens(ctx: Context<BurnTokens>, amount: u64) -> Result<()> {
         require!(amount > 0, CustomError::ZeroAmount);
 
@@ -292,9 +280,6 @@ pub struct StakeForAccess<'info> {
     pub vault: Account<'info, TokenAccount>,
 
     pub token_program: Program<'info, Token>,
-
-    /// CHECK: Опциональный оракул Pyth для погодных бонусов
-    pub price_update: Option<Account<'info, PriceUpdateV2>>,
 }
 
 #[derive(Accounts)]
