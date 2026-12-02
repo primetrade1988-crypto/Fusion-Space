@@ -1,21 +1,17 @@
-# 🏂 MIII Protocol — DePIN & Proof-of-Motion for Action Sports
+# 🛸 Fusion Space — DePIN & Proof-of-Motion for Action Sports
 
-[![Solana](https://img.shields.io/badge/Solana-Mainnet%20Ready-00FFA3?style=for-the-badge&logo=solana)](https://solana.com)
-[![Anchor Framework](https://img.shields.io/badge/Anchor-0.30+-2C2D35?style=for-the-badge&logo=rust)](https://www.anchor-lang.com/)
-[![Token-2022](https://img.shields.io/badge/Token--2022-Transfer%20Hooks-blueviolet?style=for-the-badge)](https://spl.solana.com/token-2022)
-[![Pyth Oracles](https://img.shields.io/badge/Pyth-Weather%20Oracles-E6DAFE?style=for-the-badge)](https://pyth.network)
-[![Hackathon](https://img.shields.io/badge/Colosseum-Hackathon%20Submission-FF2A6D?style=for-the-badge)](https://colosseum.org)
+Solana | Anchor Framework | Token-2022 | Pyth Oracles | Internal Submission
 
-> **Hardware-Rooted Action Sports Network.** MIII Protocol validates physical motion (snowboarding, surfing, skateboarding) via wearable sensors, verifying on-chain activity on Solana with zero-knowledge privacy, Pyth oracle multipliers, and AI agent validation.
+Hardware-Rooted Action Sports Network. Fusion Space validates physical motion (snowboarding, surfing, skateboarding) via wearable sensors, verifying on-chain activity on Solana with zero-knowledge privacy, Pyth oracle multipliers, and AI agent validation.
 
----
+### 📍 Program ID (Devnet)
+`6rBSSpJ2PgJ7pW22U96eR75mpSaHCg32N7amoFj2BCV`
 
 ## 🏛 Architecture Overview
 
-```
  ┌────────────────┐     Ed25519      ┌─────────────────────────┐
  │ Hardware IMU   │ ────────────────>│ Solana Anchor Program   │
- │ Sensor (Board) │   Hardware Proof │ (snowboard-depin)       │
+ │ Sensor (Board) │   Hardware Proof │ (Fusion-Space)          │
  └────────────────┘                  └────────────┬────────────┘
                                                   │
        ┌──────────────────┬───────────────────────┼───────────────────────┬──────────────────┐
@@ -26,62 +22,54 @@
  │ Multiplier │    │ Hook (1%)   │         │ Sponsor     │         │ Privacy     │    │ Validator   │
  │ (Powder)   │    │ Protocol    │         │ Escrow      │         │ (Light ZK)  │    │ (ElizaOS)   │
  └────────────┘    └─────────────┘         └─────────────┘         └─────────────┘    └─────────────┘
-```
 
----
+## ⚡ Key Features
 
-## ⚡ Key Features (Bugatti-Tier Primitives)
+**Hardware-Rooted Proof-of-Motion (Ed25519 Validation):**
+Direct cryptographic verification of IMU sensor metrics (G-force, rotation speed, airtime) signed on-hardware to prevent GPS/telemetry spoofing.
 
-1. **Hardware-Rooted Proof-of-Motion (Ed25519 Validation):**  
-   Direct cryptographic verification of IMU sensor metrics (G-force, rotation speed, airtime) signed on-hardware to prevent GPS/telemetry spoofing.
+**Pyth Weather Oracles ("Powder Multiplier"):**
+On-chain weather feed validation. When extreme winter conditions or heavy snowfall are detected via Pyth, riders automatically receive a 2x reward multiplier for active sessions.
 
-2. **Pyth Weather Oracles ("Powder Multiplier"):**  
-   On-chain weather feed validation. When extreme winter conditions or heavy snowfall are detected via Pyth, riders automatically receive a **2x reward multiplier** for active sessions.
+**Token-2022 Transfer Hooks:**
+Enforced 1% protocol royalty fee on token transfers built natively into the SPL Token-2022 extension, funding the community treasury directly on-chain.
 
-3. **Token-2022 Transfer Hooks:**  
-   Enforced 1% protocol royalty fee on token transfers built natively into the SPL Token-2022 extension, funding the community treasury directly on-chain.
+**Yield-Bearing Sponsor Escrow:**
+Sponsor prize pools are deposited into yield-generating escrow accounts, auto-compounding interest via Solana DeFi protocols while waiting to be claimed by top riders.
 
-4. **Yield-Bearing Sponsor Escrow:**  
-   Sponsor prize pools are deposited into yield-generating escrow accounts, auto-compounding interest via Solana DeFi protocols while waiting to be claimed by top riders.
+**ZK-Proof Location Verification (Phase 2):**
+Zero-Knowledge SNARK placeholders (Light Protocol compatible) allowing riders to prove they were inside a specific resort/snowpark without exposing private GPS telemetry tracks.
 
-5. **ZK-Proof Location Verification:**  
-   Zero-Knowledge SNARK placeholders (Light Protocol compatible) allowing riders to prove they were inside a specific resort/snowpark without exposing private GPS telemetry tracks.
-
-6. **AI Agent Multi-Sig Validator:**  
-   Autonomous AI Agent role for verifying complex or ambiguous trick executions (e.g., Quad Corks, Switch Backside spin profiles) using machine-learning pattern matching.
-
----
+**AI Agent Multi-Sig Validator (Phase 2):**
+Autonomous AI Agent role for verifying complex or ambiguous trick executions using machine-learning pattern matching.
 
 ## 🛠 Repository Structure
 
 ```text
-snowboard-depin/
+Fusion-Space/
 ├── programs/
 │   └── snowboard-depin/
 │       └── src/
-│           └── lib.rs          # Core Anchor Program (Pyth, Token-2022, ZK, Escrow)
+│           └── lib.rs          # Core Anchor Program (Ed25519, Burn, Staking)
 ├── tests/
 │   └── snowboard-depin.ts      # TypeScript Integration Tests
 ├── Anchor.toml                 # Anchor Configuration & Cluster Settings
-└── Cargo.toml                  # Rust Dependencies & Solita Setup
-```
+└── Cargo.toml                  # Rust Dependencies
+🚀 Quickstart & Local Testing
+Prerequisites
+Rust v1.75+
 
----
+Solana CLI v1.18+
 
-## 🚀 Quickstart & Local Testing
+Anchor CLI v0.30+
 
-### Prerequisites
-* Rust v1.75+
-* Solana CLI v1.18+
-* Anchor CLI v0.30+
-* Node.js v18+ & Yarn
+Node.js v18+ & Yarn
 
-### Installation
-
-```bash
+Installation
+bash
 # Clone the repository
-git clone [https://github.com/primetrade1988-crypto/snowboard-depin.git](https://github.com/primetrade1988-crypto/snowboard-depin.git)
-cd snowboard-depin
+git clone https://github.com/primetrade1988-crypto/Fusion-Space.git
+cd Fusion-Space
 
 # Install JS dependencies
 yarn install
@@ -91,11 +79,12 @@ anchor build
 
 # Run integration tests
 anchor test
-```
+text
 
----
-
-## 📜 License
-
-Distributed under the MIT License. See `LICENSE` for more information.
-
+### 🎯 Что делать:
+1. Открой свой репозиторий на GitHub.
+2. Зайди в `README.md`.
+3. Нажми на карандаш (Edit).
+4. **Ctrl+A** (выделить всё) -> **Delete**.
+5. Вставь текст выше.
+6. Нажми **Commit changes**.
