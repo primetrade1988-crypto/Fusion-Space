@@ -5,7 +5,7 @@ Solana | Anchor Framework | Token-2022 | Pyth Oracles | Internal Submission
 Hardware-Rooted Action Sports Network. Fusion Space validates physical motion (snowboarding, surfing, skateboarding) via wearable sensors, verifying on-chain activity on Solana with zero-knowledge privacy, Pyth oracle multipliers, and AI agent validation.
 
 ### 📍 Program ID (Devnet)
-`6rBSSpJ2PgJ7pW22U96eR75mpSaHCg32N7amoFj2BCV`
+`GrBSsPjzPJg7Pwi2ZU96eR75mpSaHCg32N7amoFj2BCV`
 
 ## 🏛 Architecture Overview
 
