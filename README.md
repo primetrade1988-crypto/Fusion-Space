@@ -9,19 +9,15 @@ Hardware-Rooted Action Sports Network. Fusion Space validates physical motion (s
 
 ## 🏛 Architecture Overview
 
- ┌────────────────┐     Ed25519      ┌─────────────────────────┐
- │ Hardware IMU   │ ────────────────>│ Solana Anchor Program   │
- │ Sensor (Board) │   Hardware Proof │ (Fusion-Space)          │
- └────────────────┘                  └────────────┬────────────┘
-                                                  │
-       ┌──────────────────┬───────────────────────┼───────────────────────┬──────────────────┐
-       │                  │                       │                       │                  │
- ┌─────▼──────┐    ┌──────▼──────┐         ┌──────▼──────┐         ┌──────▼──────┐    ┌──────▼──────┐
- │ Pyth       │    │ Token-2022  │         │ Yield-      │         │ ZK Proof    │    │ AI Agent    │
- │ Weather    │    │ Transfer    │         │ Bearing     │         │ Location    │    │ Multi-Sig   │
- │ Multiplier │    │ Hook (1%)   │         │ Sponsor     │         │ Privacy     │    │ Validator   │
- │ (Powder)   │    │ Protocol    │         │ Escrow      │         │ (Light ZK)  │    │ (ElizaOS)   │
- └────────────┘    └─────────────┘         └─────────────┘         └─────────────┘    └─────────────┘
+**Flow:**
+`Hardware IMU Sensor (Ed25519)` ➔ `Solana Anchor Program (Fusion-Space)`
+
+**Program Modules:**
+*   **Pyth Weather Oracles:** "Powder Day" multiplier triggers on-chain weather data.
+*   **Token-2022 Transfer Hook:** 1% protocol fee built directly into the token.
+*   **Yield-Bearing Sponsor Escrow:** Sponsor funds generate yield via Solana DeFi while waiting for winners.
+*   **ZK-Proof Location:** Verify presence in a snowpark without exposing GPS (Phase 2).
+*   **AI Agent Validator:** Multi-sig for complex trick verification (Phase 2).
 
 ## ⚡ Key Features
 
